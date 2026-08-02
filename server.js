@@ -41,5 +41,11 @@ const server = http.createServer((request, response) => {
 
 server.listen(port, host, () => {
   console.log(`Safehome website is running at http://localhost:${port}`);
-  console.log('In GitHub Codespaces, open the forwarded port shown in the Ports panel.');
+
+  if (process.env.CODESPACE_NAME) {
+    const forwardingDomain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN || 'app.github.dev';
+    console.log(`Codespaces preview: https://${process.env.CODESPACE_NAME}-${port}.${forwardingDomain}`);
+  } else {
+    console.log('Open the localhost URL above in your browser.');
+  }
 });
