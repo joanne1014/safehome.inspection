@@ -1,0 +1,10 @@
+{
+  "name": "safehome-inspection",
+  "version": "1.0.0",
+  "private": true,
+  "description": "安居專業驗樓公司首頁",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  }
+}
